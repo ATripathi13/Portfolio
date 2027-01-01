@@ -2,7 +2,7 @@
     margin: 0%;
     padding: 0%;
     box-sizing: border-box;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
 }
 
 html,
@@ -163,7 +163,7 @@ canvas {
     width: 100%;
     font-size: 100px;
     white-space: nowrap;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
 }
 
 #loop>h1 {
@@ -204,7 +204,7 @@ canvas {
 }
 
 #nav>h3 {
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 400;
     font-size: 22px;
 }
@@ -229,7 +229,7 @@ canvas {
 #page>h3 {
     position: absolute;
     top: 65%;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 400;
     color: #7c7c7c;
     left: 5%;
@@ -239,7 +239,7 @@ canvas {
     position: absolute;
     top: 62%;
     left: 25%;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 500;
 }
 
@@ -373,7 +373,7 @@ canvas {
 
 /* Muted label line — mirrors #right-text > h3 style */
 .dark-label {
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 400;
     font-size: 18px;
     color: #5a5a5a;
@@ -383,7 +383,7 @@ canvas {
 
 /* Big section heading — mirrors existing h1 style */
 .dark-heading {
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-size: 55px;
     font-weight: 700;
     line-height: 1.2;
@@ -453,7 +453,7 @@ canvas {
 }
 
 .skill-category h4 {
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -488,7 +488,7 @@ canvas {
 }
 
 .skill-category ul li {
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-size: 18px;
     font-weight: 400;
     color: #d4d4d4;
@@ -547,7 +547,7 @@ canvas {
     color: #a0a0a0;
     letter-spacing: 2px;
     margin-bottom: 15px;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 600;
 }
 
@@ -556,7 +556,7 @@ canvas {
     color: #f1f1f1;
     margin-bottom: 40px;
     font-weight: 700;
-    font-family: Objectivity;
+    font-family: "Objectivity", "Plus Jakarta Sans", sans-serif;
 }
 
 .projects-text-wrapper {
@@ -587,14 +587,14 @@ canvas {
     font-size: 36px;
     margin: 15px 0;
     font-weight: 700;
-    font-family: Objectivity;
+    font-family: "Objectivity", "Plus Jakarta Sans", sans-serif;
 }
 
 .project-info p {
     font-size: 16px;
     color: #a0a0a0;
     line-height: 1.6;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
 }
 
 .project-tag {
@@ -604,7 +604,7 @@ canvas {
     border-radius: 20px;
     display: inline-block;
     color: #f1f1f1;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 600;
     letter-spacing: 1px;
 }
@@ -695,7 +695,7 @@ canvas {
     color: #eee;
     font-size: 24px;
     font-weight: 600;
-    font-family: Objectivity;
+    font-family: "Objectivity", "Plus Jakarta Sans", sans-serif;
 }
 
 /* Distinct card placeholder gradients matching the cosmic vibe */
@@ -728,7 +728,7 @@ canvas {
     color: #f1f1f1;
     text-decoration: none;
     font-size: 16px;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-weight: 500;
     transition: color 0.3s;
     display: flex;
@@ -911,7 +911,7 @@ canvas {
 }
 
 .cert-title {
-    font-family: Objectivity;
+    font-family: "Objectivity", "Plus Jakarta Sans", sans-serif;
     font-size: 22px;
     font-weight: 700;
     color: #fff;
@@ -921,7 +921,7 @@ canvas {
 }
 
 .cert-desc {
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     font-size: 14px;
     color: rgba(255, 255, 255, 0.8);
     margin-top: 4px;
@@ -1028,7 +1028,7 @@ canvas {
     font-size: 16px;
     color: #a3b8ff;
     letter-spacing: 2px;
-    font-family: Space Mono, monospace;
+    font-family: "Space Mono", monospace;
     font-weight: 700;
     margin-bottom: 8px;
 }
@@ -1036,7 +1036,7 @@ canvas {
 .exp-title {
     font-size: 42px;
     color: #fff;
-    font-family: Objectivity;
+    font-family: "Objectivity", "Plus Jakarta Sans", sans-serif;
     font-weight: 700;
     margin-bottom: 12px;
     line-height: 1.1;
@@ -1045,7 +1045,7 @@ canvas {
 .exp-desc {
     font-size: 18px;
     color: rgba(255, 255, 255, 0.7);
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     line-height: 1.6;
     max-width: 480px;
 }
@@ -1099,7 +1099,7 @@ canvas {
 .hire-me-text {
     font-size: 120px;
     line-height: 0.9;
-    font-family: Objectivity;
+    font-family: "Objectivity", "Plus Jakarta Sans", sans-serif;
     font-weight: 800;
     color: #fff;
     text-transform: uppercase;
@@ -1141,7 +1141,7 @@ canvas {
     padding: 12px 0;
     color: #fff;
     font-size: 16px;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     outline: none;
     transition: all 0.3s ease;
 }
@@ -1161,7 +1161,7 @@ canvas {
     border-radius: 12px;
     font-size: 16px;
     font-weight: 700;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
     cursor: pointer;
     display: flex;
     justify-content: center;
@@ -1181,7 +1181,7 @@ canvas {
     margin-top: 20px;
     text-align: center;
     font-size: 14px;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
 }
 
 #form-status.success {
@@ -1230,7 +1230,7 @@ canvas {
 .footer-container p {
     font-size: 14px;
     opacity: 0.5;
-    font-family: gilroy;
+    font-family: "Gilroy", "Plus Jakarta Sans", sans-serif;
 }
 
 @media (max-width: 968px) {
