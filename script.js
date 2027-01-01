@@ -1,10 +1,13 @@
 console.log("Portfolio Script Booting...");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isTouchDevice = window.matchMedia("(hover: none)").matches;
 function locomotive() {
   gsap.registerPlugin(ScrollTrigger);
 
   const locoScroll = new LocomotiveScroll({
     el: document.querySelector("#main"),
-    smooth: true,
+    smooth: !prefersReducedMotion,
+    smoothMobile: false,
   });
   window._locoScroll = locoScroll;
   locoScroll.on("scroll", ScrollTrigger.update);
@@ -120,7 +123,13 @@ function animateStars() {
 }
 
 initStars();
-animateStars();
+if (prefersReducedMotion) {
+  starsCtx.fillStyle = 'rgb(14, 14, 14)';
+  starsCtx.fillRect(0, 0, starsCanvas.width, starsCanvas.height);
+  for (let star of stars) star.draw();
+} else {
+  animateStars();
+}
 
 window.addEventListener("resize", () => {
   starsCanvas.width = window.innerWidth;
@@ -136,6 +145,24 @@ starsCanvas.parentElement.addEventListener("mouseleave", () => {
   mouse.x = -1000;
   mouse.y = -1000;
 });
+starsCanvas.parentElement.addEventListener("touchstart", (e) => {
+  if (!e.touches.length) return;
+  mouse.x = e.touches[0].clientX;
+  mouse.y = e.touches[0].clientY;
+}, { passive: true });
+starsCanvas.parentElement.addEventListener("touchmove", (e) => {
+  if (!e.touches.length) return;
+  mouse.x = e.touches[0].clientX;
+  mouse.y = e.touches[0].clientY;
+}, { passive: true });
+starsCanvas.parentElement.addEventListener("touchend", () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+}, { passive: true });
+starsCanvas.parentElement.addEventListener("touchcancel", () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+}, { passive: true });
 
 // --- Landing Page Transition ---
 // Stop locoScroll on load
@@ -145,20 +172,28 @@ if (window._locoScroll) {
 
 const enterBtn = document.getElementById("enterBtn");
 if (enterBtn) {
-  enterBtn.addEventListener("mousemove", (e) => {
+  const updateEnterBtnGlow = (clientX, clientY) => {
     const rect = enterBtn.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
     enterBtn.style.setProperty("--x", `${x}px`);
     enterBtn.style.setProperty("--y", `${y}px`);
-  });
+  };
+  enterBtn.addEventListener("mousemove", (e) => updateEnterBtnGlow(e.clientX, e.clientY));
+  enterBtn.addEventListener("touchstart", (e) => {
+    if (e.touches.length) updateEnterBtnGlow(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  enterBtn.addEventListener("touchmove", (e) => {
+    if (e.touches.length) updateEnterBtnGlow(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
 }
 
 enterBtn.addEventListener("click", () => {
+  const transitionDuration = prefersReducedMotion ? 0.1 : 1.5;
   // Reveal navbar
   gsap.to("#nav", {
     opacity: 1,
-    duration: 1.5,
+    duration: transitionDuration,
     ease: "power2.inOut",
     onStart: () => {
       document.getElementById("nav").style.pointerEvents = "all";
@@ -167,8 +202,8 @@ enterBtn.addEventListener("click", () => {
 
   gsap.to("#page0", {
     opacity: 0,
-    scale: 1.1,
-    duration: 1.5,
+    scale: prefersReducedMotion ? 1 : 1.1,
+    duration: transitionDuration,
     ease: "power2.inOut",
     onComplete: () => {
       document.getElementById("page0").style.display = "none";
@@ -298,15 +333,18 @@ gsap.to("#page3", {
   }
 })
 
-/* ---- Page 4: pinned at top, Page 5 slides over it ---- */
-ScrollTrigger.create({
-  trigger: "#page4",
-  start: "top top",
-  end: "bottom top",
-  pin: true,
-  pinSpacing: false,
-  scroller: "#main",
-})
+/* ---- Page 4: pinned on desktop (>900px), stacks naturally on smaller screens ---- */
+const page4MM = gsap.matchMedia();
+page4MM.add("(min-width: 901px)", () => {
+  ScrollTrigger.create({
+    trigger: "#page4",
+    start: "top top",
+    end: "bottom top",
+    pin: true,
+    pinSpacing: false,
+    scroller: "#main",
+  });
+});
 
 // --- Projects Page Cosmic Background ---
 const projCanvas = document.getElementById("projectsBg");
@@ -328,45 +366,54 @@ for (let i = 0; i < 150; i++) {
 let projBgRafId = null;
 let isProjBgVisible = false;
 
-function animateProjBg() {
-  if (!isProjBgVisible) {
-    projBgRafId = null;
-    return;
-  }
-  projCtx.fillStyle = 'rgba(14, 14, 14, 0.2)';
+function drawProjBgFrame() {
+  projCtx.fillStyle = prefersReducedMotion ? 'rgb(14, 14, 14)' : 'rgba(14, 14, 14, 0.2)';
   projCtx.fillRect(0, 0, projCanvas.width, projCanvas.height);
   projCtx.fillStyle = "rgba(163, 184, 255, 0.6)"; // Soft blue tint
   projParticles.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0) p.x = projCanvas.width;
-    if (p.x > projCanvas.width) p.x = 0;
-    if (p.y < 0) p.y = projCanvas.height;
-    if (p.y > projCanvas.height) p.y = 0;
+    if (!prefersReducedMotion) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = projCanvas.width;
+      if (p.x > projCanvas.width) p.x = 0;
+      if (p.y < 0) p.y = projCanvas.height;
+      if (p.y > projCanvas.height) p.y = 0;
+    }
     projCtx.beginPath();
     projCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
     projCtx.fill();
   });
+}
+
+function animateProjBg() {
+  if (!isProjBgVisible || prefersReducedMotion) {
+    projBgRafId = null;
+    return;
+  }
+  drawProjBgFrame();
   projBgRafId = requestAnimationFrame(animateProjBg);
 }
 
 const page5El = document.getElementById("page5");
 if (page5El && projCanvas) {
-  const projObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        isProjBgVisible = true;
-        if (projBgRafId === null) animateProjBg();
-      } else {
-        isProjBgVisible = false;
-        if (projBgRafId !== null) {
-          cancelAnimationFrame(projBgRafId);
-          projBgRafId = null;
+  drawProjBgFrame();
+  if (!prefersReducedMotion) {
+    const projObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          isProjBgVisible = true;
+          if (projBgRafId === null) animateProjBg();
+        } else {
+          isProjBgVisible = false;
+          if (projBgRafId !== null) {
+            cancelAnimationFrame(projBgRafId);
+            projBgRafId = null;
+          }
         }
-      }
-    });
-  }, { threshold: 0 });
-  projObserver.observe(page5El);
+      });
+    }, { threshold: 0 });
+    projObserver.observe(page5El);
+  }
 }
 
 window.addEventListener("resize", () => {
@@ -444,13 +491,32 @@ function initTechStack3D(retryCount = 0) {
   });
   world.addBody(pointerBody);
 
-  // Mouse Listener
-  const mouse = new THREE.Vector2(0, 0);
-  container.addEventListener("mousemove", (e) => {
+  // Mouse & Touch Listener
+  const mouse = new THREE.Vector2(10, 10);
+  const updatePointerFromClient = (clientX, clientY) => {
     const rect = container.getBoundingClientRect();
-    mouse.x = ((e.clientX - rect.left) / width) * 2 - 1;
-    mouse.y = -((e.clientY - rect.top) / height) * 2 + 1;
+    if (!rect.width || !rect.height) return;
+    mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+  };
+  container.addEventListener("mousemove", (e) => {
+    updatePointerFromClient(e.clientX, e.clientY);
   });
+  container.addEventListener("mouseleave", () => {
+    mouse.set(10, 10);
+  });
+  container.addEventListener("touchstart", (e) => {
+    if (e.touches.length) updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  container.addEventListener("touchmove", (e) => {
+    if (e.touches.length) updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  container.addEventListener("touchend", () => {
+    mouse.set(10, 10);
+  }, { passive: true });
+  container.addEventListener("touchcancel", () => {
+    mouse.set(10, 10);
+  }, { passive: true });
 
   // Load Textures from user's provided images
   const textureLoader = new THREE.TextureLoader();
@@ -570,23 +636,25 @@ function initTechStack3D(retryCount = 0) {
 
   renderer.render(scene, camera);
 
-  const page4El = document.getElementById("page4") || container;
-  const skillsObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        isSkillsVisible = true;
-        clock.getDelta();
-        if (skillsRafId === null) animate();
-      } else {
-        isSkillsVisible = false;
-        if (skillsRafId !== null) {
-          cancelAnimationFrame(skillsRafId);
-          skillsRafId = null;
+  if (!prefersReducedMotion) {
+    const page4El = document.getElementById("page4") || container;
+    const skillsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          isSkillsVisible = true;
+          clock.getDelta();
+          if (skillsRafId === null) animate();
+        } else {
+          isSkillsVisible = false;
+          if (skillsRafId !== null) {
+            cancelAnimationFrame(skillsRafId);
+            skillsRafId = null;
+          }
         }
-      }
-    });
-  }, { threshold: 0 });
-  skillsObserver.observe(page4El);
+      });
+    }, { threshold: 0 });
+    skillsObserver.observe(page4El);
+  }
 
   window.addEventListener("resize", () => {
     if (!container) return;
@@ -607,7 +675,7 @@ window.addEventListener("load", () => {
 ScrollTrigger.create({
   trigger: "#page5",
   start: "top top",
-  end: "+=300%",
+  end: "+=200%",
   pin: true,
   pinSpacing: true, // Allow scrolling to continue smoothly past the section once done
   scroller: "#main",
@@ -617,7 +685,7 @@ const tlProjects = gsap.timeline({
   scrollTrigger: {
     trigger: "#page5",
     start: "top top",
-    end: "+=300%",
+    end: "+=200%",
     scrub: 1,
     scroller: "#main"
   }
@@ -635,33 +703,26 @@ tlProjects.to(".card-2", { rotateX: 90, autoAlpha: 0, duration: 1 }, "step2")
   .to(".card-3", { rotateX: 0, autoAlpha: 1, duration: 1 }, "step2")
   .to(".info-3", { x: 0, autoAlpha: 1, duration: 1 }, "step2");
 
-// Transition 3 -> 4
-tlProjects.to(".card-3", { rotateX: 90, autoAlpha: 0, duration: 1 }, "step3")
-  .to(".info-3", { x: -100, autoAlpha: 0, duration: 1 }, "step3")
-  .to(".card-4", { rotateX: 0, autoAlpha: 1, duration: 1 }, "step3")
-  .to(".info-4", { x: 0, autoAlpha: 1, duration: 1 }, "step3");
 
-
-// --- 3D Hover Parallax ---
+// --- 3D Hover Parallax (Mouse + Passive Touch) ---
 const cards = document.querySelectorAll(".proj-card");
 cards.forEach(card => {
-  card.addEventListener("mousemove", (e) => {
-    // Only tilt if it's currently actively visible
+  const applyCardTilt = (clientX, clientY, maxDeg) => {
     if (card.style.opacity === "0" || card.style.visibility === "hidden") return;
-
     const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
 
-    // Update CSS variables for the golden glow
+    // Update CSS variables for the border glow
     card.style.setProperty("--x", `${x}px`);
     card.style.setProperty("--y", `${y}px`);
 
-    // Max 30 degree subtle tilt (relative to center)
+    if (prefersReducedMotion) return;
+
     const tiltX = x - rect.width / 2;
     const tiltY = y - rect.height / 2;
-    const xRot = (tiltY / rect.height) * -30;
-    const yRot = (tiltX / rect.width) * 30;
+    const xRot = (tiltY / rect.height) * -maxDeg;
+    const yRot = (tiltX / rect.width) * maxDeg;
 
     gsap.to(card, {
       rotateX: xRot,
@@ -669,9 +730,10 @@ cards.forEach(card => {
       duration: 0.5,
       ease: "power2.out"
     });
-  });
+  };
 
-  card.addEventListener("mouseleave", () => {
+  const resetCardTilt = () => {
+    if (prefersReducedMotion) return;
     gsap.to(card, {
       rotateX: 0,
       rotateY: 0,
@@ -679,7 +741,18 @@ cards.forEach(card => {
       ease: "power2.out",
       clearProps: "rotateY" // Let ScrollTrigger reclaim rotateX cleanly
     });
-  });
+  };
+
+  card.addEventListener("mousemove", (e) => applyCardTilt(e.clientX, e.clientY, 30));
+  card.addEventListener("mouseleave", resetCardTilt);
+  card.addEventListener("touchstart", (e) => {
+    if (e.touches.length) applyCardTilt(e.touches[0].clientX, e.touches[0].clientY, 15);
+  }, { passive: true });
+  card.addEventListener("touchmove", (e) => {
+    if (e.touches.length) applyCardTilt(e.touches[0].clientX, e.touches[0].clientY, 15);
+  }, { passive: true });
+  card.addEventListener("touchend", resetCardTilt, { passive: true });
+  card.addEventListener("touchcancel", resetCardTilt, { passive: true });
 });
 
 /* ---- Nav dark-mode toggle when on dark pages ---- */
@@ -729,13 +802,13 @@ function initCertCards() {
   let autoPlayId;
   let isHovering = false;
 
-  // Configuration mapping from React code - adjusted for viewport scale
-  const maxVisible = 5; // Reduced from 7 to match 5 items and prevent off-screen spread
-  const maxOffset = Math.max(0, Math.floor(maxVisible / 2)); // 2
-  const cardWidth = 360; // Downscaled from 450 to harmony with average screens
-  const overlap = 0.55; // Increased overlap to prevent wide spread
+  // Configuration adjusted for 3 verified certifications
+  const maxVisible = Math.min(3, len);
+  const maxOffset = Math.max(0, Math.floor(maxVisible / 2)); // 1
+  const cardWidth = 360;
+  const overlap = 0.55;
   const cardSpacing = Math.max(10, Math.round(cardWidth * (1 - overlap))); // ~162px
-  const spreadDeg = 40; // Reduced spread
+  const spreadDeg = 22;
   const stepDeg = maxOffset > 0 ? spreadDeg / maxOffset : 0;
   const depthPx = 100; // Softer depth
   const tiltXDeg = 10;
@@ -798,7 +871,7 @@ function initCertCards() {
         rotationX: rotateX,
         scale: scale,
         transformOrigin: "bottom center",
-        duration: 0.8,
+        duration: prefersReducedMotion ? 0.15 : 0.8,
         ease: "power3.out",
         overwrite: "auto"
       });
@@ -818,41 +891,55 @@ function initCertCards() {
     dot.addEventListener('click', () => renderStack(i));
   });
 
-  // Swipe / Drag Logic (on active cards only for cleaner UX)
+  // Swipe / Drag Logic
   let startX = 0;
+  let startY = 0;
   let isDragging = false;
 
   stage.addEventListener('mousedown', (e) => {
     isDragging = true;
     startX = e.clientX;
+    startY = e.clientY;
   });
 
   window.addEventListener('mouseup', (e) => {
     if (!isDragging) return;
     isDragging = false;
-    const endX = e.clientX;
-    const travel = endX - startX;
+    const travel = e.clientX - startX;
 
     // Threshold 80px to swipe
     if (travel > 80) prev();
     else if (travel < -80) next();
   });
 
-  // Touch Support
+  // Touch Support (passive so vertical scrolling is never blocked)
   stage.addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
     isDragging = true;
+    isHovering = true;
     startX = e.touches[0].clientX;
-  });
+    startY = e.touches[0].clientY;
+  }, { passive: true });
 
   window.addEventListener('touchend', (e) => {
     if (!isDragging) return;
     isDragging = false;
-    const endX = e.changedTouches[0].clientX;
-    const travel = endX - startX;
+    isHovering = false;
+    if (!e.changedTouches.length) return;
+    const deltaX = e.changedTouches[0].clientX - startX;
+    const deltaY = e.changedTouches[0].clientY - startY;
 
-    if (travel > 80) prev();
-    else if (travel < -80) next();
-  });
+    // Only treat mostly-horizontal drags as card swipes
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX > 80) prev();
+      else if (deltaX < -80) next();
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchcancel', () => {
+    isDragging = false;
+    isHovering = false;
+  }, { passive: true });
 
   // Auto Advance Timeline
   function startAutoPlay() {
@@ -866,12 +953,17 @@ function initCertCards() {
     if (autoPlayId) clearInterval(autoPlayId);
   }
 
-  document.getElementById('certStack').addEventListener('mouseenter', () => isHovering = true);
-  document.getElementById('certStack').addEventListener('mouseleave', () => isHovering = false);
+  const certStackEl = document.getElementById('certStack');
+  if (certStackEl) {
+    certStackEl.addEventListener('mouseenter', () => isHovering = true);
+    certStackEl.addEventListener('mouseleave', () => isHovering = false);
+  }
 
   // Initial Render
   renderStack(activeIndex);
-  startAutoPlay();
+  if (!prefersReducedMotion) {
+    startAutoPlay();
+  }
 }
 
 // Initialize on window load to ensure layout dimensions are ready
@@ -967,22 +1059,24 @@ function initExperienceTimeline() {
 
   renderer.render(scene, camera);
 
-  const page7El = document.getElementById("page7") || canvas;
-  const expObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        isExpVisible = true;
-        if (expRafId === null) animate();
-      } else {
-        isExpVisible = false;
-        if (expRafId !== null) {
-          cancelAnimationFrame(expRafId);
-          expRafId = null;
+  if (!prefersReducedMotion) {
+    const page7El = document.getElementById("page7") || canvas;
+    const expObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          isExpVisible = true;
+          if (expRafId === null) animate();
+        } else {
+          isExpVisible = false;
+          if (expRafId !== null) {
+            cancelAnimationFrame(expRafId);
+            expRafId = null;
+          }
         }
-      }
-    });
-  }, { threshold: 0 });
-  expObserver.observe(page7El);
+      });
+    }, { threshold: 0 });
+    expObserver.observe(page7El);
+  }
 
   // Resize Handler
   window.addEventListener("resize", () => {
@@ -1003,6 +1097,7 @@ function initExperienceTimeline() {
       scrub: 1,
       start: "top top",
       end: "+=300%", // 3 screens height of scrolling
+      onUpdate: prefersReducedMotion ? () => renderer.render(scene, camera) : undefined,
     }
   });
 
@@ -1035,13 +1130,19 @@ function initExperienceTimeline() {
    ========================================= */
 
 function initContactPage() {
-  // 1. Initialize EmailJS
-  // IMPORTANT: User needs to replace these with their own IDs from EmailJS dashboard
+  // 1. Initialize EmailJS (replace placeholders with real IDs from EmailJS dashboard to enable API delivery)
   const PUBLIC_KEY = "YOUR_PUBLIC_KEY";
   const SERVICE_ID = "YOUR_SERVICE_ID";
   const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+  const CONTACT_EMAIL = "sakshattripathi@gmail.com";
+  const isEmailJSConfigured = Boolean(
+    window.emailjs &&
+    PUBLIC_KEY && !PUBLIC_KEY.startsWith("YOUR_") &&
+    SERVICE_ID && !SERVICE_ID.startsWith("YOUR_") &&
+    TEMPLATE_ID && !TEMPLATE_ID.startsWith("YOUR_")
+  );
 
-  if (window.emailjs) {
+  if (isEmailJSConfigured) {
     emailjs.init(PUBLIC_KEY);
   }
 
@@ -1052,6 +1153,26 @@ function initContactPage() {
   if (contactForm) {
     contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
+
+      const userName = (document.getElementById('user_name')?.value || "").trim();
+      const userEmail = (document.getElementById('user_email')?.value || "").trim();
+      const message = (document.getElementById('message')?.value || "").trim();
+
+      if (!isEmailJSConfigured) {
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${userName || "Visitor"}`);
+        const body = encodeURIComponent(
+          `Name: ${userName}\nEmail: ${userEmail}\n\nMessage:\n${message}`
+        );
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        formStatus.textContent = `Opening your email client to message ${CONTACT_EMAIL}...`;
+        formStatus.className = "success";
+        contactForm.reset();
+        setTimeout(() => {
+          formStatus.textContent = "";
+          formStatus.className = "";
+        }, 5000);
+        return;
+      }
 
       // Change button state
       const originalBtnText = submitBtn.innerHTML;
@@ -1066,7 +1187,7 @@ function initContactPage() {
           contactForm.reset();
         }, (error) => {
           console.error('FAILED...', error);
-          formStatus.textContent = "Failed to send message. Please try again or email me directly.";
+          formStatus.textContent = `Failed to send message. Please try again or email ${CONTACT_EMAIL} directly.`;
           formStatus.className = "error";
         })
         .finally(() => {
@@ -1119,12 +1240,33 @@ function initContactPage() {
   });
 }
 
+/* =========================================
+   TOUCH SCROLL-ACTIVATED "HOVER" STATES
+   ========================================= */
+function initTouchScrollStates() {
+  if (!isTouchDevice) return;
+  const targets = document.querySelectorAll(".proj-card, .skill-category, .exp-step, .cert-card");
+  if (!targets.length) return;
+
+  const hoverObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("in-view-active", entry.isIntersecting);
+    });
+  }, {
+    rootMargin: "-25% 0px -25% 0px",
+    threshold: 0.1
+  });
+
+  targets.forEach((el) => hoverObserver.observe(el));
+}
+
 // --- Combined Initialization Sequence ---
 window.addEventListener("load", () => {
   // Sequence the initializations to ensure proper DOM measurement
   setTimeout(() => {
     initExperienceTimeline();
     initContactPage();
+    initTouchScrollStates();
 
     // Force a full refresh after dynamic components are injected
     ScrollTrigger.refresh();
