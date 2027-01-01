@@ -29,14 +29,15 @@
 
 <body>
     <nav id="nav" aria-label="Main navigation">
-        <button type="button" id="logo" class="nav-brand" onclick="scrollToSection('page')"><b>Akshat</b>Tripathi</button>
+        <button type="button" id="logo" class="nav-brand"
+            onclick="scrollToSection('page')"><b>Akshat</b>Tripathi</button>
         <div class="nav-links">
             <button type="button" class="nav-btn" onclick="scrollToSection('page4')"><b>Skills</b></button>
             <button type="button" class="nav-btn" onclick="scrollToSection('page5')"><b>Projects</b></button>
         </div>
         <a class="btn btn-primary nav-resume"
-            href="https://drive.google.com/file/d/1I_U2oEpN_lQ_wSpOydyf2NdHS9-Yb-j_/view?usp=sharing"
-            target="_blank" rel="noopener noreferrer">
+            href="https://drive.google.com/file/d/1I_U2oEpN_lQ_wSpOydyf2NdHS9-Yb-j_/view?usp=sharing" target="_blank"
+            rel="noopener noreferrer">
             RESUME
         </a>
     </nav>
@@ -130,6 +131,9 @@
                         <div class="skill-category">
                             <h4>AI &amp; GENAI</h4>
                             <ul>
+                                <li>RAG Pipelines</li>
+                                <li>LLMs &amp; Gen AI</li>
+                                <li>Hugging Face</li>
                                 <li>Agentic AI</li>
                                 <li>AI Agents</li>
                                 <li>LLMs</li>
@@ -158,6 +162,9 @@
                             <h4>BACKEND &amp; APIS</h4>
                             <ul>
                                 <li>Python</li>
+                                <li>JavaScript</li>
+                                <li>SQL</li>
+                                <li>Bash</li>
                                 <li>FastAPI</li>
                                 <li>Django</li>
                                 <li>Django REST Framework</li>
@@ -186,6 +193,7 @@
                                 <li>GCP</li>
                                 <li>OCI</li>
                                 <li>Docker</li>
+                                <li>Render / Vercel</li>
                                 <li>Linux</li>
                             </ul>
                         </div>
@@ -194,8 +202,21 @@
                             <ul>
                                 <li>Git</li>
                                 <li>GitHub</li>
+                                <li>GSAP</li>
+                                <li>Locomotive Scroll</li>
+                                <li>VS Code</li>
                                 <li>Postman</li>
                                 <li>Cursor AI</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category skill-category-wide">
+                            <h4>CERTIFICATIONS</h4>
+                            <ul>
+                                <li>OCI Gen AI Professional</li>
+                                <li>AWS Cloud Foundations</li>
+                                <li>Oracle AI Vector Search Certified Professional</li>
+                                <li>Generative AI, LLM Apps, AI Agents</li>
+                                <li>Prompt Design in Vertex AI / Build AI Applications</li>
                             </ul>
                         </div>
                     </div>
@@ -216,20 +237,44 @@
                     <h1 class="dark-heading">PROJECTS</h1>
                     <div class="projects-text-wrapper">
                         <div class="project-info info-1 active">
+                            <span class="project-tag">GEN AI · RAG · FASTAPI</span>
+                            <h3>RAGentix</h3>
+                            <p>Production-grade RAG pipeline with LangChain, custom vector stores, and a FastAPI backend
+                                &mdash; deployed on Render with Docker.</p>
+                        </div>
+                        <div class="project-info info-2">
+                            <span class="project-tag">FASTAPI · SQLITE · REST</span>
+                            <h3>RoyaltyFlow API</h3>
+                            <p>Financial REST API managing authors, books, royalties, sales tracking, and withdrawals
+                                with strict business rule enforcement.</p>
+                        </div>
+                        <div class="project-info info-3">
+                            <span class="project-tag">DJANGO · POSTGRESQL · AWS</span>
+                            <h3>Admin Dashboard</h3>
+                            <p>Full-stack admin panel with role-based access, CSV/PDF export, live analytics, and cloud
+                                deployment on AWS.</p>
+                        </div>
+                        <div class="project-info info-4">
+                            <span class="project-tag">GSAP · JS · CSS</span>
+                            <h3>Portfolio</h3>
+                            <p>This site &mdash; scroll-driven canvas animation with 300 frames, Locomotive Scroll
+                                inertia, and cinematic GSAP pinning.</p>
+                        </div>
+                        <div class="project-info info-5">
                             <span class="project-tag">2026 · BM25 · QDRANT · FASTAPI · REDIS</span>
                             <h3>AI Answer Engine</h3>
                             <p>Real-time LLM search &amp; reasoning engine combining hybrid retrieval (BM25 + Qdrant
                                 vector search), query decomposition, Reciprocal Rank Fusion (RRF), cross-encoder
                                 validation, and async FastAPI + Redis streaming.</p>
                         </div>
-                        <div class="project-info info-2">
+                        <div class="project-info info-6">
                             <span class="project-tag">2026 · LANGGRAPH · LANGCHAIN · QDRANT</span>
                             <h3>Polis AI</h3>
                             <p>Multi-agent operational intelligence assistant built with LangGraph, LangChain, Qdrant,
                                 PostgreSQL, and FastAPI to extract tasks, decisions, and risks from unstructured
                                 multi-channel conversations.</p>
                         </div>
-                        <div class="project-info info-3">
+                        <div class="project-info info-7">
                             <span class="project-tag">2023 · OPENCV · HAAR CASCADES · NUMPY</span>
                             <h3>Smart Attendance System</h3>
                             <p>Real-time computer vision face-recognition pipeline using OpenCV, Haar Cascades, and
@@ -239,6 +284,62 @@
                 </div>
                 <div class="projects-card-col">
                     <div class="proj-card card-1 active">
+                        <div class="card-image-placeholder">
+                            <div class="proj-card-visual">
+                                <i class="ri-stack-line proj-card-icon" aria-hidden="true"></i>
+                                <span class="proj-card-label">RAGentix</span>
+                                <span class="proj-card-sub">LangChain · Vector Store · FastAPI</span>
+                            </div>
+                        </div>
+                        <div class="card-links">
+                            <!-- TODO: Replace with exact repo URL ([ADD_GITHUB_URL]) -->
+                            <a href="https://github.com/ATripathi13" target="_blank" rel="noopener noreferrer"
+                                class="project-link">GitHub <i class="ri-github-fill" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="proj-card card-2">
+                        <div class="card-image-placeholder">
+                            <div class="proj-card-visual">
+                                <i class="ri-money-dollar-circle-line proj-card-icon" aria-hidden="true"></i>
+                                <span class="proj-card-label">RoyaltyFlow API</span>
+                                <span class="proj-card-sub">Financial REST API · FastAPI</span>
+                            </div>
+                        </div>
+                        <div class="card-links">
+                            <!-- TODO: Replace with exact repo URL ([ADD_GITHUB_URL]) -->
+                            <a href="https://github.com/ATripathi13" target="_blank" rel="noopener noreferrer"
+                                class="project-link">GitHub <i class="ri-github-fill" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="proj-card card-3">
+                        <div class="card-image-placeholder">
+                            <div class="proj-card-visual">
+                                <i class="ri-dashboard-3-line proj-card-icon" aria-hidden="true"></i>
+                                <span class="proj-card-label">Admin Dashboard</span>
+                                <span class="proj-card-sub">Django · PostgreSQL · AWS</span>
+                            </div>
+                        </div>
+                        <div class="card-links">
+                            <!-- TODO: Replace with exact repo URL ([ADD_GITHUB_URL]) -->
+                            <a href="https://github.com/ATripathi13" target="_blank" rel="noopener noreferrer"
+                                class="project-link">GitHub <i class="ri-github-fill" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="proj-card card-4">
+                        <div class="card-image-placeholder">
+                            <div class="proj-card-visual">
+                                <i class="ri-code-s-slash-line proj-card-icon" aria-hidden="true"></i>
+                                <span class="proj-card-label">Portfolio</span>
+                                <span class="proj-card-sub">GSAP · Locomotive · Three.js</span>
+                            </div>
+                        </div>
+                        <div class="card-links">
+                            <!-- TODO: Replace with exact repo URL ([ADD_GITHUB_URL]) -->
+                            <a href="https://github.com/ATripathi13" target="_blank" rel="noopener noreferrer"
+                                class="project-link">GitHub <i class="ri-github-fill" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="proj-card card-5">
                         <div class="card-image-placeholder">
                             <div class="proj-card-visual">
                                 <i class="ri-search-eye-line proj-card-icon" aria-hidden="true"></i>
@@ -253,7 +354,7 @@
                                 class="project-link">GitHub <i class="ri-github-fill" aria-hidden="true"></i></a>
                         </div>
                     </div>
-                    <div class="proj-card card-2">
+                    <div class="proj-card card-6">
                         <div class="card-image-placeholder">
                             <div class="proj-card-visual">
                                 <i class="ri-node-tree proj-card-icon" aria-hidden="true"></i>
@@ -268,7 +369,7 @@
                                 class="project-link">GitHub <i class="ri-github-fill" aria-hidden="true"></i></a>
                         </div>
                     </div>
-                    <div class="proj-card card-3">
+                    <div class="proj-card card-7">
                         <div class="card-image-placeholder">
                             <div class="proj-card-visual">
                                 <i class="ri-camera-lens-line proj-card-icon" aria-hidden="true"></i>
@@ -303,7 +404,59 @@
                         <!-- Stage -->
                         <div class="card-stack-stage" id="certStage">
                             <!-- Cards -->
-                            <div class="cert-card cert-theme-oracle" data-index="0">
+                            <div class="cert-card cert-theme-oci" data-index="0">
+                                <div class="cert-badge-bg" aria-hidden="true">
+                                    <i class="ri-cpu-line"></i>
+                                </div>
+                                <div class="cert-gradient"></div>
+                                <div class="cert-content">
+                                    <div class="cert-meta">Oracle Cloud</div>
+                                    <div class="cert-title">OCI Gen AI Professional</div>
+                                    <div class="cert-desc">Oracle Cloud Infrastructure Generative AI certification</div>
+                                </div>
+                            </div>
+                            <div class="cert-card cert-theme-aws" data-index="1">
+                                <div class="cert-badge-bg" aria-hidden="true">
+                                    <i class="ri-cloud-line"></i>
+                                </div>
+                                <div class="cert-gradient"></div>
+                                <div class="cert-content">
+                                    <div class="cert-meta">Amazon Web Services</div>
+                                    <div class="cert-title">AWS Cloud Foundations</div>
+                                    <div class="cert-desc">Amazon Web Services foundational architectural concepts</div>
+                                </div>
+                            </div>
+                            <div class="cert-card cert-theme-frontend" data-index="2">
+                                <div class="cert-badge-bg" aria-hidden="true">
+                                    <i class="ri-layout-masonry-line"></i>
+                                </div>
+                                <div class="cert-gradient"></div>
+                                <div class="cert-content">
+                                    <div class="cert-title">Frontend Architecture</div>
+                                    <div class="cert-desc">Advanced UI/UX and motion design patterns</div>
+                                </div>
+                            </div>
+                            <div class="cert-card cert-theme-system" data-index="3">
+                                <div class="cert-badge-bg" aria-hidden="true">
+                                    <i class="ri-git-branch-line"></i>
+                                </div>
+                                <div class="cert-gradient"></div>
+                                <div class="cert-content">
+                                    <div class="cert-title">Scalable System Design</div>
+                                    <div class="cert-desc">Mastering cloud-native and microservices architecture</div>
+                                </div>
+                            </div>
+                            <div class="cert-card cert-theme-devops" data-index="4">
+                                <div class="cert-badge-bg" aria-hidden="true">
+                                    <i class="ri-box-3-line"></i>
+                                </div>
+                                <div class="cert-gradient"></div>
+                                <div class="cert-content">
+                                    <div class="cert-title">DevOps &amp; Containers</div>
+                                    <div class="cert-desc">Docker orchestration and CI/CD pipelines deployment</div>
+                                </div>
+                            </div>
+                            <div class="cert-card cert-theme-oracle" data-index="5">
                                 <div class="cert-badge-bg" aria-hidden="true">
                                     <i class="ri-database-2-line"></i>
                                 </div>
@@ -311,10 +464,11 @@
                                 <div class="cert-content">
                                     <div class="cert-meta">Oracle · Oct 2025</div>
                                     <div class="cert-title">Oracle AI Vector Search Certified Professional</div>
-                                    <div class="cert-desc">Semantic embeddings, vector indexing, and enterprise RAG architecture on OCI</div>
+                                    <div class="cert-desc">Semantic embeddings, vector indexing, and enterprise RAG
+                                        architecture on OCI</div>
                                 </div>
                             </div>
-                            <div class="cert-card cert-theme-cursor" data-index="1">
+                            <div class="cert-card cert-theme-cursor" data-index="6">
                                 <div class="cert-badge-bg" aria-hidden="true">
                                     <i class="ri-robot-2-line"></i>
                                 </div>
@@ -322,10 +476,11 @@
                                 <div class="cert-content">
                                     <div class="cert-meta">Cursor AI Bootcamp · Oct 2025</div>
                                     <div class="cert-title">Generative AI, LLM Apps, AI Agents</div>
-                                    <div class="cert-desc">End-to-end LLM applications, tool calling, and production AI agent workflows</div>
+                                    <div class="cert-desc">End-to-end LLM applications, tool calling, and production AI
+                                        agent workflows</div>
                                 </div>
                             </div>
-                            <div class="cert-card cert-theme-gcp" data-index="2">
+                            <div class="cert-card cert-theme-gcp" data-index="7">
                                 <div class="cert-badge-bg" aria-hidden="true">
                                     <i class="ri-sparkling-2-line"></i>
                                 </div>
@@ -333,7 +488,8 @@
                                 <div class="cert-content">
                                     <div class="cert-meta">Google Cloud · Jul 2025</div>
                                     <div class="cert-title">Prompt Design in Vertex AI / Build AI Applications</div>
-                                    <div class="cert-desc">Gemini prompt engineering, multimodal AI workflows, and Vertex AI deployment</div>
+                                    <div class="cert-desc">Gemini prompt engineering, multimodal AI workflows, and
+                                        Vertex AI deployment</div>
                                 </div>
                             </div>
                         </div>
@@ -342,11 +498,21 @@
                     <!-- Dots -->
                     <div class="cert-dots" id="certDots">
                         <button type="button" class="cert-dot active" data-index="0"
-                            aria-label="View certification 1: Oracle AI Vector Search Certified Professional"></button>
+                            aria-label="View certification 1: OCI Gen AI Professional"></button>
                         <button type="button" class="cert-dot" data-index="1"
-                            aria-label="View certification 2: Generative AI, LLM Apps, AI Agents"></button>
+                            aria-label="View certification 2: AWS Cloud Foundations"></button>
                         <button type="button" class="cert-dot" data-index="2"
-                            aria-label="View certification 3: Prompt Design in Vertex AI / Build AI Applications"></button>
+                            aria-label="View certification 3: Frontend Architecture"></button>
+                        <button type="button" class="cert-dot" data-index="3"
+                            aria-label="View certification 4: Scalable System Design"></button>
+                        <button type="button" class="cert-dot" data-index="4"
+                            aria-label="View certification 5: DevOps & Containers"></button>
+                        <button type="button" class="cert-dot" data-index="5"
+                            aria-label="View certification 6: Oracle AI Vector Search Certified Professional"></button>
+                        <button type="button" class="cert-dot" data-index="6"
+                            aria-label="View certification 7: Generative AI, LLM Apps, AI Agents"></button>
+                        <button type="button" class="cert-dot" data-index="7"
+                            aria-label="View certification 8: Prompt Design in Vertex AI / Build AI Applications"></button>
                     </div>
                 </div>
             </div>
@@ -365,7 +531,7 @@
                     <div class="exp-step exp-step-1">
                         <div class="exp-year">MAY 2026 &ndash; PRESENT</div>
                         <h3 class="exp-title">AI AGENT IMPLEMENTOR</h3>
-                        <div class="exp-company">TNT4 Inc.</div>
+                        <div class="exp-company">TNT4 Inc</div>
                         <p class="exp-desc">Leading the AI team and driving org-wide AI adoption; architected and
                             deployed 15+ production AI agents end-to-end.</p>
                     </div>

@@ -671,11 +671,15 @@ window.addEventListener("load", () => {
   setTimeout(initTechStack3D, 200);
 });
 
-/* ---- Page 5: Pinned & 3D Transitions ---- */
+/* ---- Page 5: Pinned & 3D Transitions (auto-adapts to project count) ---- */
+const projCards = gsap.utils.toArray(".projects-card-col .proj-card");
+const projInfos = gsap.utils.toArray(".projects-text-wrapper .project-info");
+const projScrollPct = Math.max(100, (projCards.length - 1) * 100);
+
 ScrollTrigger.create({
   trigger: "#page5",
   start: "top top",
-  end: "+=200%",
+  end: `+=${projScrollPct}%`,
   pin: true,
   pinSpacing: true, // Allow scrolling to continue smoothly past the section once done
   scroller: "#main",
@@ -685,23 +689,19 @@ const tlProjects = gsap.timeline({
   scrollTrigger: {
     trigger: "#page5",
     start: "top top",
-    end: "+=200%",
+    end: `+=${projScrollPct}%`,
     scrub: 1,
     scroller: "#main"
   }
 });
 
-// Transition 1 -> 2
-tlProjects.to(".card-1", { rotateX: 90, autoAlpha: 0, duration: 1 }, "step1")
-  .to(".info-1", { x: -100, autoAlpha: 0, duration: 1 }, "step1")
-  .to(".card-2", { rotateX: 0, autoAlpha: 1, duration: 1 }, "step1")
-  .to(".info-2", { x: 0, autoAlpha: 1, duration: 1 }, "step1");
-
-// Transition 2 -> 3
-tlProjects.to(".card-2", { rotateX: 90, autoAlpha: 0, duration: 1 }, "step2")
-  .to(".info-2", { x: -100, autoAlpha: 0, duration: 1 }, "step2")
-  .to(".card-3", { rotateX: 0, autoAlpha: 1, duration: 1 }, "step2")
-  .to(".info-3", { x: 0, autoAlpha: 1, duration: 1 }, "step2");
+for (let i = 0; i < Math.min(projCards.length, projInfos.length) - 1; i++) {
+  const stepLabel = `step${i + 1}`;
+  tlProjects.to(projCards[i], { rotateX: 90, autoAlpha: 0, duration: 1 }, stepLabel)
+    .to(projInfos[i], { x: -100, autoAlpha: 0, duration: 1 }, stepLabel)
+    .to(projCards[i + 1], { rotateX: 0, autoAlpha: 1, duration: 1 }, stepLabel)
+    .to(projInfos[i + 1], { x: 0, autoAlpha: 1, duration: 1 }, stepLabel);
+}
 
 
 // --- 3D Hover Parallax (Mouse + Passive Touch) ---
@@ -802,13 +802,13 @@ function initCertCards() {
   let autoPlayId;
   let isHovering = false;
 
-  // Configuration adjusted for 3 verified certifications
-  const maxVisible = Math.min(3, len);
-  const maxOffset = Math.max(0, Math.floor(maxVisible / 2)); // 1
+  // Configuration auto-adapts to card count (currently 8 certifications)
+  const maxVisible = Math.min(5, len);
+  const maxOffset = Math.max(0, Math.floor(maxVisible / 2)); // 2
   const cardWidth = 360;
   const overlap = 0.55;
   const cardSpacing = Math.max(10, Math.round(cardWidth * (1 - overlap))); // ~162px
-  const spreadDeg = 22;
+  const spreadDeg = 40;
   const stepDeg = maxOffset > 0 ? spreadDeg / maxOffset : 0;
   const depthPx = 100; // Softer depth
   const tiltXDeg = 10;

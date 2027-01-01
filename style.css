@@ -260,6 +260,7 @@ canvas {
 }
 
 @media (hover: hover) and (pointer: fine) {
+
     #nav>#logo:hover,
     .nav-btn:hover {
         opacity: 0.6;
@@ -375,7 +376,8 @@ canvas {
 /* Page 4 & 5 base */
 #page4 {
     position: relative;
-    height: 100vh;
+    height: auto;
+    min-height: 100vh;
     width: 100%;
     background-color: #0e0e0e;
     color: #f1f1f1;
@@ -444,8 +446,7 @@ canvas {
     width: 100%;
     min-height: 100vh;
     position: relative;
-    padding: 10% 5% 50px 5%;
-    /* Adjusted top padding for better vertical centering */
+    padding: 85px 5% 50px 5%;
     gap: 40px;
     box-sizing: border-box;
     /* Ensures padding doesn't break the 100% width */
@@ -484,10 +485,14 @@ canvas {
 
 .skill-category {
     border-top: 1px solid #757575;
-    padding-top: 18px;
+    padding-top: 14px;
     transition: border-color 0.3s ease;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+}
+
+.skill-category-wide {
+    grid-column: 1 / -1;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -792,15 +797,31 @@ canvas {
 
 /* Distinct card gradients matching the cosmic vibe */
 .card-1 .card-image-placeholder {
-    background: linear-gradient(135deg, #16182c, #2b2f6c);
+    background: linear-gradient(135deg, #1f1c2c, #928DAB);
 }
 
 .card-2 .card-image-placeholder {
-    background: linear-gradient(135deg, #1f142e, #4a235a);
+    background: linear-gradient(135deg, #232526, #414345);
 }
 
 .card-3 .card-image-placeholder {
     background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.card-4 .card-image-placeholder {
+    background: linear-gradient(135deg, #141E30, #243B55);
+}
+
+.card-5 .card-image-placeholder {
+    background: linear-gradient(135deg, #16182c, #2b2f6c);
+}
+
+.card-6 .card-image-placeholder {
+    background: linear-gradient(135deg, #1f142e, #4a235a);
+}
+
+.card-7 .card-image-placeholder {
+    background: linear-gradient(135deg, #0d2a2f, #1d5b66);
 }
 
 .card-links {
@@ -956,6 +977,26 @@ canvas {
 }
 
 /* Card Internals */
+.cert-theme-oci {
+    background: linear-gradient(135deg, #2d1414 0%, #6e1d1b 55%, #1a1625 100%);
+}
+
+.cert-theme-aws {
+    background: linear-gradient(135deg, #182230 0%, #3d351d 55%, #121826 100%);
+}
+
+.cert-theme-frontend {
+    background: linear-gradient(135deg, #1f1c2c 0%, #3e3560 55%, #141e30 100%);
+}
+
+.cert-theme-system {
+    background: linear-gradient(135deg, #102027 0%, #263238 55%, #1a1a2e 100%);
+}
+
+.cert-theme-devops {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 55%, #0f172a 100%);
+}
+
 .cert-theme-oracle {
     background: linear-gradient(135deg, #2b0f18 0%, #5c1a2a 55%, #191326 100%);
 }
