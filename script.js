@@ -219,15 +219,23 @@ enterBtn.addEventListener("click", () => {
 const canvas = document.querySelector("#page > canvas");
 const context = canvas.getContext("2d");
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+let canvasCssWidth = window.innerWidth;
+let canvasCssHeight = window.innerHeight;
 
+function resizeHeroCanvas(shouldRender = true) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvasCssWidth = window.innerWidth;
+  canvasCssHeight = window.innerHeight;
+  canvas.width = Math.round(canvasCssWidth * dpr);
+  canvas.height = Math.round(canvasCssHeight * dpr);
+  canvas.style.width = `${canvasCssWidth}px`;
+  canvas.style.height = `${canvasCssHeight}px`;
+  context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (shouldRender) render();
+}
 
-window.addEventListener("resize", function () {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  render();
-});
+resizeHeroCanvas(false);
+window.addEventListener("resize", () => resizeHeroCanvas(true));
 
 function files(index) {
   if (index < 0 || index >= frameCount) return "";
@@ -247,19 +255,21 @@ for (let i = 0; i < frameCount; i++) {
   images.push(img);
 }
 
-gsap.to(imageSeq, {
-  frame: frameCount - 1,
-  snap: "frame",
-  ease: `none`,
-  scrollTrigger: {
-    scrub: 0.15,
-    trigger: `#page>canvas`,
-    start: `top top`,
-    end: `600% top`, // Animation ends at 600%
-    scroller: `#main`,
-  },
-  onUpdate: render,
-});
+if (!prefersReducedMotion) {
+  gsap.to(imageSeq, {
+    frame: frameCount - 1,
+    snap: "frame",
+    ease: `none`,
+    scrollTrigger: {
+      scrub: 0.15,
+      trigger: `#page>canvas`,
+      start: `top top`,
+      end: `600% top`, // Animation ends at 600%
+      scroller: `#main`,
+    },
+    onUpdate: render,
+  });
+}
 
 images[0].onload = render;
 
@@ -269,23 +279,46 @@ function render() {
 
 function scaleImage(img, ctx) {
   if (!img || !img.complete || img.naturalWidth === 0) return;
-  var canvas = ctx.canvas;
-  var hRatio = canvas.width / img.width;
-  var vRatio = canvas.height / img.height;
-  var ratio = Math.max(hRatio, vRatio);
-  var centerShift_x = (canvas.width - img.width * ratio) / 2;
-  var centerShift_y = (canvas.height - img.height * ratio) / 2;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const viewW = canvasCssWidth;
+  const viewH = canvasCssHeight;
+  let ratio;
+  let drawW;
+  let drawH;
+  let shiftX;
+  let shiftY;
+
+  if (viewW < viewH) {
+    // Portrait viewports: bottom-anchored safe-box fit keeps character + hologram unclipped
+    // and opens clear headroom above the character for overlay text.
+    const safeSubjectWidth = 710;
+    const safeSubjectHeight = 692;
+    ratio = Math.min(viewW / safeSubjectWidth, (viewH * 0.62) / safeSubjectHeight);
+    drawW = img.width * ratio;
+    drawH = img.height * ratio;
+    shiftX = (viewW - drawW) / 2;
+    shiftY = viewH - drawH;
+  } else {
+    // Landscape viewports: full-bleed centered cover fit
+    const hRatio = viewW / img.width;
+    const vRatio = viewH / img.height;
+    ratio = Math.max(hRatio, vRatio);
+    drawW = img.width * ratio;
+    drawH = img.height * ratio;
+    shiftX = (viewW - drawW) / 2;
+    shiftY = (viewH - drawH) / 2;
+  }
+
+  ctx.clearRect(0, 0, viewW, viewH);
   ctx.drawImage(
     img,
     0,
     0,
     img.width,
     img.height,
-    centerShift_x,
-    centerShift_y,
-    img.width * ratio,
-    img.height * ratio
+    shiftX,
+    shiftY,
+    drawW,
+    drawH
   );
 }
 ScrollTrigger.create({
